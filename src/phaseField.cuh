@@ -30,7 +30,7 @@ SourceFiles
 namespace phase
 {
     template <typename VelocitySet>
-    __global__ void computePhase(LBMFields d)
+    __global__ void __launch_bounds__(512, 2) computePhase(LBMFields d)
     {
         const label_t x = threadIdx.x + block::nx() * blockIdx.x;
         const label_t y = threadIdx.y + block::ny() * blockIdx.y;
@@ -54,7 +54,7 @@ namespace phase
     }
 
     template <typename VelocitySet>
-    __global__ void computeNormals(LBMFields d)
+    __global__ void __launch_bounds__(512, 2) computeNormals(LBMFields d)
     {
         const label_t x = threadIdx.x + block::nx() * blockIdx.x;
         const label_t y = threadIdx.y + block::ny() * blockIdx.y;
@@ -143,7 +143,7 @@ namespace phase
     }
 
     template <typename VelocitySet>
-    __global__ void computeForces(LBMFields d)
+    __global__ void __launch_bounds__(512, 2) computeForces(LBMFields d)
     {
         const label_t x = threadIdx.x + block::nx() * blockIdx.x;
         const label_t y = threadIdx.y + block::ny() * blockIdx.y;

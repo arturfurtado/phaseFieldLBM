@@ -62,19 +62,11 @@ namespace device
     }
 
     __device__ [[nodiscard]] static inline label_t periodic_wrap(
-        label_t x,
+        const label_t x,
         const label_t n) noexcept
     {
-        if (x < 1)
-        {
-            return n - 2;
-        }
-        if (x > n - 2)
-        {
-            return 1;
-        }
-
-        return x;
+        const label_t wrap = n - 2;
+        return x + static_cast<label_t>(x < 1) * wrap - static_cast<label_t>(x > wrap) * wrap;
     }
 
     __device__ [[nodiscard]] static inline label_t idx(

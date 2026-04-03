@@ -32,7 +32,7 @@ SourceFiles
 namespace lbm
 {
     template <typename VelocitySet>
-    __global__ void computeMoments(LBMFields d)
+    __global__ void __launch_bounds__(512, 2) computeMoments(LBMFields d)
     {
         const label_t x = threadIdx.x + block::nx() * blockIdx.x;
         const label_t y = threadIdx.y + block::ny() * blockIdx.y;
@@ -130,7 +130,7 @@ namespace lbm
     }
 
     template <typename VelocitySet, typename CasePolicy>
-    __global__ void streamCollide(LBMFields d)
+    __global__ void __launch_bounds__(512, 2) streamCollide(LBMFields d)
     {
         const label_t x = threadIdx.x + block::nx() * blockIdx.x;
         const label_t y = threadIdx.y + block::ny() * blockIdx.y;
